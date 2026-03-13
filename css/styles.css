@@ -1,15 +1,3 @@
-/* =========================================================
-   Ann Arbor Skyline XC
-   Mobile-first stylesheet
-   ---------------------------------------------------------
-   Notes:
-   - Base styles are written for phones first.
-   - Larger layouts are added with min-width media queries.
-   - Includes responsive tables, sticky header, dark mode,
-     high contrast support, reduced motion support, and a
-     flexbox image gallery.
-   ========================================================= */
-
 /* ---------- Core defaults ---------- */
 *,
 *::before,

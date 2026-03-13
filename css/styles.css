@@ -1,0 +1,662 @@
+/* =========================================================
+   Ann Arbor Skyline XC
+   Mobile-first stylesheet
+   ---------------------------------------------------------
+   Notes:
+   - Base styles are written for phones first.
+   - Larger layouts are added with min-width media queries.
+   - Includes responsive tables, sticky header, dark mode,
+     high contrast support, reduced motion support, and a
+     flexbox image gallery.
+   ========================================================= */
+
+/* ---------- Core defaults ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #142033;
+  background-color: #f4f7fb;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: #0c4da2;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: #08376f;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* ---------- Page structure ---------- */
+body > header,
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #0c2340, #154c8a);
+  color: #ffffff;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(12, 35, 64, 0.18);
+}
+
+body > header h1,
+.site-header h1 {
+  margin: 0;
+}
+
+body > header h1 a,
+.site-header h1 a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+article > header,
+.section-header,
+.meet-header {
+  position: static;
+  top: auto;
+  z-index: auto;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  box-shadow: none;
+}
+
+article > header h2,
+.section-header h2,
+.meet-header h2 {
+  color: #0c2340;
+  margin: 0 0 10px 0;
+}
+
+article > header p,
+.section-header p,
+.meet-header p {
+  color: #142033;
+}
+
+article > header a,
+.section-header a,
+.meet-header a {
+  color: #0c4da2;
+}
+
+nav {
+  margin-top: 12px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current="page"] {
+  background-color: #ffffff;
+  color: #0c2340;
+}
+
+main,
+footer {
+  width: calc(100% - 24px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+main {
+  padding-top: 16px;
+  padding-bottom: 32px;
+}
+
+section,
+article,
+form {
+  background-color: #ffffff;
+  border: 1px solid #d8e2ef;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(12, 35, 64, 0.07);
+}
+
+h2,
+h3 {
+  color: #0c2340;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(24px, 5vw, 34px);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: clamp(18px, 4vw, 24px);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+p,
+li,
+td,
+th,
+label,
+input,
+select,
+button {
+  font-size: clamp(15px, 2.8vw, 18px);
+}
+
+p {
+  margin-top: 0;
+}
+
+/* ---------- Forms ---------- */
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: 700;
+  color: #0c2340;
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #b9c7da;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #142033;
+}
+
+button {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0c4da2, #3272c7);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(12, 77, 162, 0.2);
+  filter: brightness(1.02);
+}
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 950;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(12, 35, 64, 0.25);
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  min-width: 520px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #0c2340;
+  color: #ffffff;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #d8e2ef;
+  vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f7faff;
+}
+
+tbody tr:hover {
+  background-color: #eaf2ff;
+}
+
+/* Priority data on mobile */
+#index-page tbody td:nth-child(1),
+#index-page thead th:nth-child(1),
+#main-athlete-page tbody td:nth-child(1),
+#main-athlete-page thead th:nth-child(1),
+#main-meets-page tbody td:nth-child(2),
+#main-meets-page thead th:nth-child(2),
+#meet-page tbody td:nth-child(4),
+#meet-page thead th:nth-child(4),
+#meet-page tbody td:nth-child(5),
+#meet-page thead th:nth-child(5),
+#athlete-page tbody td:nth-child(3),
+#athlete-page thead th:nth-child(3) {
+  display: none;
+}
+
+/* ---------- Athlete page ---------- */
+#athlete-page main {
+  display: block;
+}
+
+#athlete-page .profile-overview figure {
+  width: 180px;
+  margin: 0 auto 16px auto;
+}
+
+#athlete-page .profile-overview figure img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #dbe9fb;
+  box-shadow: 0 10px 24px rgba(12, 35, 64, 0.18);
+}
+
+#athlete-page .profile-overview .stat-card {
+  background-color: #f7faff;
+  border: 1px solid #d8e2ef;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+#athlete-page .season-chart {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #d8e2ef;
+  background-color: #ffffff;
+  padding: 8px;
+}
+
+#athlete-page .gallery-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#athlete-page .gallery-list li {
+  flex: 1 1 100%;
+}
+
+#athlete-page .gallery-list img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid #d8e2ef;
+  box-shadow: 0 8px 20px rgba(12, 35, 64, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+#athlete-page .gallery-list img:hover,
+#athlete-page .gallery-list img:focus-visible {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 14px 28px rgba(12, 35, 64, 0.18);
+  filter: saturate(1.05);
+}
+
+/* ---------- Progress bars ---------- */
+.progress-block {
+  margin-bottom: 14px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background-color: #dfe9f6;
+  overflow: hidden;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0c4da2, #4d8ee4);
+  width: 75%;
+  animation: fillBar 1.1s ease forwards;
+}
+
+.progress-value.pr-75 { width: 75%; }
+.progress-value.pr-85 { width: 85%; }
+.progress-value.pr-92 { width: 92%; }
+
+@keyframes fillBar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.touch-card,
+tbody tr,
+section,
+article {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.touch-card:active,
+tbody tr:active {
+  transform: scale(0.995);
+}
+
+footer {
+  padding-bottom: 24px;
+  color: #51627b;
+}
+
+/* ---------- Medium screens ---------- */
+@media (min-width: 640px) {
+  main {
+    padding-top: 24px;
+  }
+
+  form fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+
+  input,
+  select {
+    margin-bottom: 0;
+  }
+
+  #athlete-page .gallery-list li {
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  #athlete-page tbody td:nth-child(3),
+  #athlete-page thead th:nth-child(3),
+  #index-page tbody td:nth-child(1),
+  #index-page thead th:nth-child(1),
+  #main-athlete-page tbody td:nth-child(1),
+  #main-athlete-page thead th:nth-child(1),
+  #meet-page tbody td:nth-child(4),
+  #meet-page thead th:nth-child(4) {
+    display: table-cell;
+  }
+}
+
+/* ---------- Large screens ---------- */
+@media (min-width: 900px) {
+  main {
+    width: calc(100% - 48px);
+  }
+
+  section,
+  article,
+  form {
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  #athlete-page main {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+  }
+
+  #athlete-page .profile-overview {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  #athlete-page .profile-overview figure {
+    width: 220px;
+    margin: 0;
+  }
+
+  #athlete-page .profile-overview figure img {
+    width: 220px;
+    height: 220px;
+  }
+
+  #athlete-page .gallery-section {
+    grid-column: 1 / -1;
+  }
+
+  #athlete-page .gallery-list li {
+    flex: 1 1 calc(33.333% - 12px);
+  }
+
+  #main-meets-page tbody td:nth-child(2),
+  #main-meets-page thead th:nth-child(2),
+  #meet-page tbody td:nth-child(5),
+  #meet-page thead th:nth-child(5) {
+    display: table-cell;
+  }
+}
+
+/* ---------- User color scheme preferences ---------- */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #e7edf7;
+    background-color: #0f1724;
+  }
+
+  section,
+  article,
+  form {
+    background-color: #162235;
+    border-color: #263852;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  h2,
+  h3,
+  legend,
+  label {
+    color: #f7fbff;
+  }
+
+  article > header,
+  .section-header,
+  .meet-header {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  article > header h2,
+  .section-header h2,
+  .meet-header h2,
+  article > header p,
+  .section-header p,
+  .meet-header p,
+  article > header time,
+  .section-header time,
+  .meet-header time {
+    color: #f7fbff;
+  }
+
+  article > header a,
+  .section-header a,
+  .meet-header a {
+    color: #8fc0ff;
+  }
+
+  p,
+  td,
+  th,
+  li,
+  input,
+  select {
+    color: #e7edf7;
+  }
+
+  input,
+  select,
+  table,
+  #athlete-page .season-chart {
+    background-color: #0f1724;
+    border-color: #304561;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #132034;
+  }
+
+  tbody tr:hover {
+    background-color: #1d2f47;
+  }
+
+  #athlete-page .profile-overview .stat-card {
+    background-color: #132034;
+    border-color: #304561;
+  }
+
+  footer {
+    color: #b9c7da;
+  }
+}
+
+/* ---------- High contrast ---------- */
+@media (prefers-contrast: more) {
+  body,
+  section,
+  article,
+  form,
+  table,
+  input,
+  select {
+    background: #ffffff;
+    color: #000000;
+    border-color: #000000;
+  }
+
+  header,
+  thead th,
+  button {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  a {
+    color: #0037cc;
+  }
+
+  tbody tr:nth-child(even),
+  tbody tr:hover {
+    background: #f0f0f0;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .progress-value {
+    animation: none;
+  }
+}
